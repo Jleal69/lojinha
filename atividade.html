@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Loja Online</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .produtos {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .produto {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            width: 200px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        button {
+            border: none;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .add:hover {
+            background-color: #45a049;
+        }
+
+        .remove {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .remove:hover {
+            background-color: #c0392b;
+        }
+
+        #aviso {
+            display: none;
+            background-color: green;
+            color: white;
+            padding: 10px;
+            margin: 20px auto;
+            width: 250px;
+            text-align: center;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🛒 Minha Loja Online</h1>
+    <h2>Itens no carrinho: <span id="carrinho">0</span></h2>
+
+    <div class="produtos">
+
+        <div class="produto">
+            <h3>Camiseta</h3>
+            <p>R$ 50,00</p>
+            <button class="add" onclick="comprar()">Adicionar</button>
+            <button class="remove" onclick="remover()">Remover</button>
+        </div>
+
+        <div class="produto">
+            <h3>Tênis</h3>
+            <p>R$ 120,00</p>
+            <button class="add" onclick="comprar()">Adicionar</button>
+            <button class="remove" onclick="remover()">Remover</button>
+        </div>
+
+        <div class="produto">
+            <h3>Boné</h3>
+            <p>R$ 30,00</p>
+            <button class="add" onclick="comprar()">Adicionar</button>
+            <button class="remove" onclick="remover()">Remover</button>
+        </div>
+
+        <div class="produto">
+            <h3>Mochila</h3>
+            <p>R$ 90,00</p>
+            <button class="add" onclick="comprar()">Adicionar</button>
+            <button class="remove" onclick="remover()">Remover</button>
+        </div>
+
+    </div>
+
+    <div id="aviso">Item adicionado com sucesso!</div>
+
+    <script>
+        var quantidadeDeItens = 0;
+
+        function comprar() {
+            quantidadeDeItens++;
+
+            document.getElementById("carrinho").innerText = quantidadeDeItens;
+
+            mostrarAviso("Item adicionado!");
+        }
+
+        function remover() {
+            if (quantidadeDeItens > 0) {
+                quantidadeDeItens--;
+
+                document.getElementById("carrinho").innerText = quantidadeDeItens;
+
+                mostrarAviso("Item removido!");
+            }
+        }
+
+        function mostrarAviso(texto) {
+            var aviso = document.getElementById("aviso");
+
+            aviso.innerText = texto;
+            aviso.style.display = "block";
+
+            setTimeout(function() {
+                aviso.style.display = "none";
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
